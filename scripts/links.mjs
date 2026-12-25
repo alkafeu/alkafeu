@@ -1,17 +1,127 @@
-const icons = {
-  website: '<path fill-rule="evenodd" d="M12 1a11 11 0 1 1 0 22 11 11 0 1 1 0-22Zm-3.5 2.5a9.3 9.3 0 0 0-5.8 7.6h4.2q.1-4.4 1.6-7.6ZM2.7 12.9a9.3 9.3 0 0 0 5.8 7.6q-1.5-3.2-1.6-7.6Zm18.6 0h-4.2q-.1 4.4-1.6 7.6a9.3 9.3 0 0 0 5.8-7.6Zm0-1.8a9.3 9.3 0 0 0-5.8-7.6q1.5 3.2 1.6 7.6ZM8.6 11.1h6.8c-.3-11.2-6.5-11.2-6.8 0Zm6.8 1.8H8.6c.3 11.2 6.5 11.2 6.8 0Z"/>',
-  bot: '<path fill-rule="evenodd" d="M11 2h2v4h3q5 0 5 5v1h2v5h-2q-.2 5-5 5H8q-5 0-5-5H1v-5h2v-1q0-5 5-5h3ZM8 8q-3 0-3 3v6q0 3 3 3h8q3 0 3-3v-6q0-3-3-3Zm0 4h2.3v4H8zm5.7 0H16v4h-2.3z"/>',
-  telegram: '<path d="M2.4 10.9 20.7 3c1.4-.55 2.3.15 2 1.86l-3.15 15.1c-.26 1.33-1.16 1.53-2.24.8l-5.05-3.74-2.68 2.58c-.3.3-.56.5-1.05.5l.4-5.3L18.6 6.1c.42-.37-.09-.53-.64-.18L6.03 13.45l-4.92-1.54q-1.57-.53 1.29-1.01Z"/>',
-  github: '<path fill-rule="evenodd" d="M12 1a11 11 0 0 0-3.49 21.43c.55.1.76-.23.76-.53v-2.09c-3.08.68-3.73-1.3-3.73-1.3-.5-1.29-1.21-1.63-1.21-1.63-.99-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.99 1.69 2.59 1.2 3.22.91.1-.72.39-1.21.7-1.49-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.2 1.13-2.96-.12-.28-.49-1.41.11-2.93 0 0 .92-.29 3.03 1.13a10.38 10.38 0 0 1 5.52 0c2.1-1.42 3.02-1.13 3.02-1.13.6 1.52.23 2.65.11 2.93.71.76 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.04 5.43.4.34.75 1.01.75 2.04v3.11c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/>'
+// Four individual SVGs keep the whole menu clickable in GitHub's Markdown renderer.
+const art = {
+  bot: [
+    '................',
+    '..22........22..',
+    '..4322....2234..',
+    '..433322223334..',
+    '..433333333334..',
+    '.24333333333332.',
+    '.43333333333332.',
+    '.43311333311332.',
+    '.43311333311332.',
+    '.43333333333332.',
+    '.43333311333332.',
+    '..233333333332..',
+    '...2222222222...',
+    '.....111111.....',
+    '................',
+    '................'
+  ],
+  check: [
+    '................',
+    '..444444444444..',
+    '.43333333333332.',
+    '.43111111111132.',
+    '.43114111111132.',
+    '.43111411111132.',
+    '.43111141111132.',
+    '.43111411111132.',
+    '.43114114444132.',
+    '.43111111111132.',
+    '.42222222222222.',
+    '..222222222222..',
+    '......3333......',
+    '....44444444....',
+    '....22222222....',
+    '................'
+  ],
+  repos: [
+    '.....444444.....',
+    '...4433333344...',
+    '..433333333334..',
+    '.43113333331132.',
+    '.43111111111132.',
+    '4311111111111332',
+    '4311111111111132',
+    '4311111111111132',
+    '4311111111111132',
+    '4231111111111322',
+    '.43133111111332.',
+    '.43113111113332.',
+    '..431111111332..',
+    '...4331111132...',
+    '.....211112.....',
+    '................'
+  ],
+  contact: [
+    '................',
+    '.............44.',
+    '...........4432.',
+    '.........443332.',
+    '.......44334332.',
+    '.....443334332..',
+    '...44333443332..',
+    '.4433344133332..',
+    '.2233431333332..',
+    '...2231333332...',
+    '.....21333332...',
+    '.....21223332...',
+    '.....22..2232...',
+    '.....2.....22...',
+    '................',
+    '................'
+  ]
+};
+const palettes = {
+  bot: ['#342138','#d7702a','#ffd05b','#fff5ba'],
+  check: ['#0d1945','#3778d8','#65ddec','#d6ffff'],
+  repos: ['#1a143e','#8152c5','#c696ff','#f4e0ff'],
+  contact: ['#692862','#c7468a','#ff8eb9','#ffe0ee']
 };
 
-export function navigation(key, label, paths, width) {
-  const size = key === 'website' || key === 'bot' ? 204 : 140;
-  if (width + 30 > size) throw new Error(`Navigation label too long: ${label}`);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="38" viewBox="0 0 ${size} 38" role="img">
-  <title>${label}</title>
-  <style>@media(prefers-color-scheme:light){g[fill]{fill:#713bc1}}</style>
-  <g fill="#c291ff" transform="translate(0 7)">${icons[key]}</g>
-  <g transform="translate(30 4)">${paths}</g>
-</svg>`;
+function sprite(key) {
+  const paths=['','','',''];
+  art[key].forEach((row,y) => {
+    for(const run of row.matchAll(/([1-4])\1*/g)) {
+      paths[+run[1]-1]+=`M${run.index} ${y}h${run[0].length}v1h-${run[0].length}Z`;
+    }
+  });
+  return `<path fill="#0b0b30" stroke="#0b0b30" stroke-width="1.25" transform="translate(0 1)" d="${paths.join('')}"/>` +
+    paths.map((d,i)=>`<path d="${d}" fill="${palettes[key][i]}"/>`).join('');
+}
+
+export function link(key,caption,mobile) {
+  const label=mobile?({bot:'service',check:'code',repos:'repos',contact:'contact'})[key]:key;
+  const w=mobile?120:180,h=mobile?112:100;
+  const left=key==='bot', right=key==='contact';
+  const railX=left?1:-20,railW=w+(left||right?19:40);
+  const x=left?9:right?2:4, width=w-(left||right?11:8);
+  const center=x+width/2;
+  const ink=palettes[key][2];
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img">
+  <title>${caption(key).label}</title>
+  <defs>
+    <linearGradient id="frame" x2="0" y2="1">
+      <stop stop-color="#655ca9"/><stop offset=".18" stop-color="#332d67"/><stop offset="1" stop-color="#191644"/>
+    </linearGradient>
+    <linearGradient id="key" x2="0" y2="1">
+      <stop stop-color="#45427a"/><stop offset=".04" stop-color="#343364"/><stop offset="1" stop-color="#1b193c"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="${ink}" stop-opacity=".24"/><stop offset="1" stop-color="${ink}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="${railX}" y="5" width="${railW}" height="${h-6}" rx="15" fill="#12112c"/>
+  <rect x="${railX}" y="1" width="${railW}" height="${h-7}" rx="15" fill="url(#frame)" stroke="#0f102d" stroke-width="2"/>
+  <rect x="${railX+2}" y="3" width="${railW-4}" height="${h-11}" rx="13" fill="none" stroke="#8179bc"/>
+  <path d="M${railX+16} 3h${railW-32}" stroke="#c6bbff" stroke-width="1.5"/>
+  <rect x="${x}" y="11" width="${width}" height="${h-22}" rx="10" fill="#0a0926"/>
+  <rect x="${x}" y="8" width="${width}" height="${h-23}" rx="10" fill="url(#key)" stroke="#10102b" stroke-width="2"/>
+  <rect x="${x+2}" y="10" width="${width-4}" height="${h-27}" rx="8" fill="none" stroke="#ffffff" stroke-opacity=".14"/>
+  <ellipse cx="${center}" cy="38" rx="${Math.min(50,w/2-9)}" ry="30" fill="url(#halo)"/>
+  <g transform="translate(${center - (mobile?24:20)} 14) scale(${mobile?3:2.5})" shape-rendering="crispEdges">${sprite(key)}</g>
+  ${caption(label,center,h-25,mobile?20:17,'#fffbf0')}
+  <path d="M${center-15} ${h-13}h30" stroke="${ink}" stroke-width="2"/>
+</svg>\n`;
 }

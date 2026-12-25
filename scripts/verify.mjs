@@ -1,60 +1,54 @@
-import { readFileSync, existsSync } from 'node:fs';
+import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
-import { Resvg } from '@resvg/resvg-js';
+import { readFileSync } from 'node:fs';
 
-const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const readme = readFileSync(join(root, 'README.md'), 'utf8');
-const localImages = [...readme.matchAll(/(?:src|srcset)="(assets\/[^" ]+)"/g)].map(m => m[1]);
-if (localImages.length < 8) throw new Error('Expected the responsive branded profile, contacts and static alternatives.');
-for (const image of new Set(localImages)) {
-  const path = join(root, image);
-  if (!existsSync(path)) throw new Error(`Missing README image: ${image}`);
-  if (image.endsWith('.svg')) {
-    const body = readFileSync(path, 'utf8');
-    if (/<(?:script|foreignObject)\b|(?:href|src)="https?:|<text\b/i.test(body)) {
-      throw new Error(`SVG must have outlined text and no scripts or external resources: ${image}`);
-    }
-    const rendered = new Resvg(body).render();
-    if (!rendered.width || !rendered.height) throw new Error(`Empty SVG: ${image}`);
-  }
-}
-const originalHashes = {
-  'stealthcat-logo.png': '35ebd73172697e631a9cb44a423a093c78d697550a1d912a842b2ce28563899a',
-  'stealthcat-banner.png': 'b62e22376e1b75b359017becd2762f76994232c8cee1987bc095d8c11f4ff28d',
+const read = path => readFileSync(new URL('../' + path, import.meta.url));
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+const readme = read('README.md').toString();
+const originals = {
+  'assets/stealthcat-logo.png': '35ebd73172697e631a9cb44a423a093c78d697550a1d912a842b2ce28563899a',
+  'assets/stealthcat-banner.png': 'b62e22376e1b75b359017becd2762f76994232c8cee1987bc095d8c11f4ff28d',
+  'sources/sky.webp': '0618479b7fcada68904f8da555970f7e2222ef7262c19fc903e9e8d8ebd35295'
 };
-for (const [name, expected] of Object.entries(originalHashes)) {
-  const actual = createHash('sha256').update(readFileSync(join(root, 'assets', name))).digest('hex');
-  if (actual !== expected) throw new Error(`Supplied original changed: ${name}`);
+for (const [file, hash] of Object.entries(originals)) {
+  assert.equal(sha256(read(file)), hash, 'Unexpected artwork change in ' + file);
 }
-const hero = readFileSync(join(root, 'assets/identity.svg'), 'utf8');
-const embeddedLogo = hero.match(/href="data:image\/png;base64,([^"\s]+)"/);
-if (!embeddedLogo || createHash('sha256').update(Buffer.from(embeddedLogo[1], 'base64')).digest('hex') !== originalHashes['stealthcat-logo.png']) throw new Error('Hero must embed the exact supplied logo.');
-const heroRaster = new Resvg(hero).render();
-const heroPixels = heroRaster.pixels;
-let visibleLogoPixels = 0;
-for (let y = 50; y < 215; y++) {
-  for (let x = 750; x < 925; x++) {
-    const offset = (y * heroRaster.width + x) * 4;
-    if (heroPixels[offset] > 130 && heroPixels[offset + 2] > 160) visibleLogoPixels++;
+
+const targets = {
+  rooftop: 'https://stealthcat.xyz/',
+  'menu-bot': 'https://t.me/stealthcatbot',
+  'menu-check': 'https://github.com/alkafeu/stealthcat-server-check',
+  'menu-repos': 'https://github.com/alkafeu?tab=repositories',
+  'menu-contact': 'https://t.me/alkafeu'
+};
+const pictures = [...readme.matchAll(/<a\s+href="([^"]+)">\s*<picture>([\s\S]*?)<\/picture>\s*<\/a>/g)];
+assert.equal(pictures.length, Object.keys(targets).length);
+for (const [i, [name, url]] of Object.entries(targets).entries()) {
+  const [, href, picture] = pictures[i];
+  assert.equal(href, url, 'Unexpected link for ' + name);
+  assert.match(picture, /media="\(max-width: 600px\)"/);
+  assert.match(picture, /alt="[^"]+"/);
+  assert.ok(picture.includes('width="' + (i ? '25%' : '100%') + '"'));
+  for (const mobile of [false, true]) {
+    const path = 'assets/' + name + (mobile ? '-mobile' : '') + '.svg';
+    assert.ok(picture.includes((mobile ? 'srcset' : 'src') + '="' + path + '"'), path);
+    const svg = read(path).toString();
+    assert.match(svg, /^<svg [^>]+>[\s\S]+<\/svg>\s*$/);
+    const markup = svg.replace(/base64,[A-Za-z0-9+/=]+/g, 'base64,');
+    assert.doesNotMatch(markup, /<(?:script|foreignObject|text)\b|(?:href|src)="https?:|undefined|NaN/i);
+    assert.ok(svg.includes('<title>') && svg.includes('<path '), 'Incomplete SVG ' + path);
+    if (!i) {
+      const expected = mobile ? '190 0 1380 941' : '0 0 1672 852';
+      assert.ok(svg.includes('viewBox="' + expected + '"'), 'Bad panorama framing');
+      const embedded = svg.match(/href="data:image\/webp;base64,([^"]+)"/);
+      assert.ok(embedded, 'Missing panorama');
+      assert.equal(sha256(Buffer.from(embedded[1], 'base64')), originals['sources/sky.webp']);
+      assert.match(svg, /@media\s*\(prefers-reduced-motion:\s*no-preference\)/);
+    } else {
+      assert.ok(svg.includes(mobile ? 'viewBox="0 0 120 112"' : 'viewBox="0 0 180 100"'));
+    }
   }
 }
-if (visibleLogoPixels < 3000) throw new Error('Logo is not visible in the rendered hero.');
-if (heroRaster.width !== 960 || heroRaster.height !== 306) throw new Error('Desktop identity dimensions are unexpected.');
-const mobile = readFileSync(join(root, 'assets/identity-mobile.svg'), 'utf8');
-const mobileRaster = new Resvg(mobile).render();
-if (mobileRaster.width !== 480 || mobileRaster.height !== 324) throw new Error('Phone identity dimensions are unexpected.');
-if (!readme.includes('(max-width: 600px)')) throw new Error('Phone artwork must be selected by a picture source.');
-if (/<rect\b/.test(hero) || /<rect\b/.test(mobile)) throw new Error('Identity must have a transparent background and no cards.');
-if (readme.includes('<details>') || readme.includes('stealthcat-banner.png') || readme.includes('grid-')) throw new Error('The profile should not display a banner or button grid.');
-for (const name of ['website', 'bot', 'telegram', 'github']) {
-  const nav = readFileSync(join(root, `assets/nav-${name}.svg`), 'utf8');
-  if (/<rect\b|stroke=/.test(nav)) throw new Error('Navigation should be plain text without a button shape.');
-}
-for (const contact of ['https://github.com/alkafeu', 'https://stealthcat.xyz/', 'https://t.me/stealthcatbot', 'https://t.me/alkafeu']) {
-  if (!readme.includes(`href="${contact}"`)) throw new Error(`Missing selected contact: ${contact}`);
-}
-if (/TODO|YOUR_USERNAME|example\.com|168\.113\.|195\.63\.|2914\d|PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{16}/i.test(readme)) throw new Error('Placeholder or private server data in profile.');
-if (!readme.includes('prefers-reduced-motion: reduce')) throw new Error('Static alternatives must be available.');
-console.log(`Verified ${new Set(localImages).size} image references, original logo, transparent desktop/mobile artwork and plain text links.`);
+assert.equal(readme.match(/<\/picture><\/a><a\s/g)?.length, 3, 'Adjacent buttons must not wrap');
+assert.doesNotMatch(readme, /TODO|YOUR_USERNAME|example\.com|168\.113\.|195\.63\.|2914\d|PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{16}/i);
+console.log('Verified both layouts, five destinations, ten self-contained SVGs and the original artwork.');

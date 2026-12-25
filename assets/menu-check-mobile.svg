@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="112" viewBox="0 0 120 112" role="img">
+  <title>Server Check</title>
+  <defs>
+    <linearGradient id="frame" x2="0" y2="1">
+      <stop stop-color="#655ca9"/><stop offset=".18" stop-color="#332d67"/><stop offset="1" stop-color="#191644"/>
+    </linearGradient>
+    <linearGradient id="key" x2="0" y2="1">
+      <stop stop-color="#45427a"/><stop offset=".04" stop-color="#343364"/><stop offset="1" stop-color="#1b193c"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#65ddec" stop-opacity=".24"/><stop offset="1" stop-color="#65ddec" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="-20" y="5" width="160" height="106" rx="15" fill="#12112c"/>
+  <rect x="-20" y="1" width="160" height="105" rx="15" fill="url(#frame)" stroke="#0f102d" stroke-width="2"/>
+  <rect x="-18" y="3" width="156" height="101" rx="13" fill="none" stroke="#8179bc"/>
+  <path d="M-4 3h128" stroke="#c6bbff" stroke-width="1.5"/>
+  <rect x="4" y="11" width="112" height="90" rx="10" fill="#0a0926"/>
+  <rect x="4" y="8" width="112" height="89" rx="10" fill="url(#key)" stroke="#10102b" stroke-width="2"/>
+  <rect x="6" y="10" width="108" height="85" rx="8" fill="none" stroke="#ffffff" stroke-opacity=".14"/>
+  <ellipse cx="60" cy="38" rx="50" ry="30" fill="url(#halo)"/>
+  <g transform="translate(36 14) scale(3)" shape-rendering="crispEdges"><path fill="#0b0b30" stroke="#0b0b30" stroke-width="1.25" transform="translate(0 1)" d="M3 3h10v1h-10ZM3 4h2v1h-2ZM6 4h7v1h-7ZM3 5h3v1h-3ZM7 5h6v1h-6ZM3 6h4v1h-4ZM8 6h5v1h-5ZM3 7h3v1h-3ZM7 7h6v1h-6ZM3 8h2v1h-2ZM6 8h2v1h-2ZM12 8h1v1h-1ZM3 9h10v1h-10ZM14 2h1v1h-1ZM14 3h1v1h-1ZM14 4h1v1h-1ZM14 5h1v1h-1ZM14 6h1v1h-1ZM14 7h1v1h-1ZM14 8h1v1h-1ZM14 9h1v1h-1ZM2 10h13v1h-13ZM2 11h12v1h-12ZM4 14h8v1h-8ZM2 2h12v1h-12ZM2 3h1v1h-1ZM13 3h1v1h-1ZM2 4h1v1h-1ZM13 4h1v1h-1ZM2 5h1v1h-1ZM13 5h1v1h-1ZM2 6h1v1h-1ZM13 6h1v1h-1ZM2 7h1v1h-1ZM13 7h1v1h-1ZM2 8h1v1h-1ZM13 8h1v1h-1ZM2 9h1v1h-1ZM13 9h1v1h-1ZM6 12h4v1h-4ZM2 1h12v1h-12ZM1 2h1v1h-1ZM1 3h1v1h-1ZM1 4h1v1h-1ZM5 4h1v1h-1ZM1 5h1v1h-1ZM6 5h1v1h-1ZM1 6h1v1h-1ZM7 6h1v1h-1ZM1 7h1v1h-1ZM6 7h1v1h-1ZM1 8h1v1h-1ZM5 8h1v1h-1ZM8 8h4v1h-4ZM1 9h1v1h-1ZM1 10h1v1h-1ZM4 13h8v1h-8Z"/><path d="M3 3h10v1h-10ZM3 4h2v1h-2ZM6 4h7v1h-7ZM3 5h3v1h-3ZM7 5h6v1h-6ZM3 6h4v1h-4ZM8 6h5v1h-5ZM3 7h3v1h-3ZM7 7h6v1h-6ZM3 8h2v1h-2ZM6 8h2v1h-2ZM12 8h1v1h-1ZM3 9h10v1h-10Z" fill="#0d1945"/><path d="M14 2h1v1h-1ZM14 3h1v1h-1ZM14 4h1v1h-1ZM14 5h1v1h-1ZM14 6h1v1h-1ZM14 7h1v1h-1ZM14 8h1v1h-1ZM14 9h1v1h-1ZM2 10h13v1h-13ZM2 11h12v1h-12ZM4 14h8v1h-8Z" fill="#3778d8"/><path d="M2 2h12v1h-12ZM2 3h1v1h-1ZM13 3h1v1h-1ZM2 4h1v1h-1ZM13 4h1v1h-1ZM2 5h1v1h-1ZM13 5h1v1h-1ZM2 6h1v1h-1ZM13 6h1v1h-1ZM2 7h1v1h-1ZM13 7h1v1h-1ZM2 8h1v1h-1ZM13 8h1v1h-1ZM2 9h1v1h-1ZM13 9h1v1h-1ZM6 12h4v1h-4Z" fill="#65ddec"/><path d="M2 1h12v1h-12ZM1 2h1v1h-1ZM1 3h1v1h-1ZM1 4h1v1h-1ZM5 4h1v1h-1ZM1 5h1v1h-1ZM6 5h1v1h-1ZM1 6h1v1h-1ZM7 6h1v1h-1ZM1 7h1v1h-1ZM6 7h1v1h-1ZM1 8h1v1h-1ZM5 8h1v1h-1ZM8 8h4v1h-4ZM1 9h1v1h-1ZM1 10h1v1h-1ZM4 13h8v1h-8Z" fill="#d6ffff"/></g>
+  <path transform="translate(40.84 87) scale(0.02)" fill="#fffbf0" d="M70 0L70-700L250-700L250-423L300-423L514-700L710-700L440-373L720 0L510 0L300-297L250-297L250 0L70 0ZM1013 13C964 13 919 3 878-16C836-36 804-66 780-107C756-147 744-198 744-260L744-280C744-338 756-386 780-425C804-463 836-493 878-513C919-533 964-543 1013-543C1063-543 1108-533 1149-513C1190-493 1222-463 1246-425C1270-386 1283-338 1283-280L1283-260C1283-199 1270-149 1246-108C1222-68 1190-38 1149-17C1108 3 1063 13 1013 13ZM1013-115C1037-115 1057-121 1074-133C1091-144 1103-161 1112-183C1121-205 1125-231 1125-260L1125-280C1125-307 1121-330 1112-350C1103-370 1091-386 1074-398C1057-409 1037-415 1013-415C989-415 968-409 952-398C935-386 923-370 914-350C905-330 901-307 901-280L901-260C901-229 905-203 914-182C923-160 935-143 952-132C968-121 989-115 1013-115ZM1306 125L1306-126L1362-126C1371-140 1379-157 1384-177C1390-198 1394-223 1397-253C1399-283 1401-319 1401-360L1401-530L1836-530L1836-126L1896-126L1896 125L1766 125L1766 0L1436 0L1436 125L1306 125ZM1513-126L1683-126L1683-404L1543-404L1543-340C1543-290 1541-247 1536-213C1531-178 1523-149 1513-126Z"/>
+  <path d="M45 99h30" stroke="#65ddec" stroke-width="2"/>
+</svg>
